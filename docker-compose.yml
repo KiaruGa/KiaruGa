@@ -1,0 +1,47 @@
+services:
+  # 1. Сервис базы данных PostgreSQL
+  postgres_db:
+    image: postgres:18-alpine
+    container_name: portfolio_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: portfolio_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks:
+      - portfolio_network
+
+  # 2. Сервис Go-бэкенда
+  backend:
+    build: ./my-go-backend # Путь к папке с Go-бэкендом (укажи свою, если называется иначе)
+    container_name: portfolio_backend
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_URL=postgres://postgres:postgres@postgres_db:5432/portfolio_db?sslmode=disable
+      - PORT=8080
+    depends_on:
+      - postgres_db # Ждем, пока запустится база данных
+    networks:
+      - portfolio_network
+
+  # 3. Сервис React-фронтенда
+  frontend:
+    build: ./business-card # Путь к папке с React-фронтендом (укажи свою)
+    container_name: portfolio_frontend
+    ports:
+      - "80:80" # Nginx внутри контейнера слушает 80 порт, пробрасываем его наружу
+    depends_on:
+      - backend
+    networks:
+      - portfolio_network
+
+volumes:
+  pgdata: # Данные базы будут жить тут, чтобы они не стирались при перезапуске контейнеров
+
+networks:
+  portfolio_network:
+    driver: bridge

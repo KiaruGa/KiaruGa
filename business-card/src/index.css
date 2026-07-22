@@ -1,0 +1,377 @@
+/* Общие стили для всей страницы */
+body {
+    background-color: #0d1117; /* Темный фон, как на GitHub */
+    color: #c9d1d9; /* Светло-серый приятный текст */
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6; /* Расстояние между строками, чтобы текст не слипался */
+}
+
+/* Стили для шапки */
+header {
+    text-align: center;
+    padding: 40px 0;
+    border-bottom: 1px solid #21262d; /* Тонкая линия снизу */
+}
+
+h1 {
+    color: #ffffff;            /* Заголовок делаем чисто белым */
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #8b949e;            /* Подзаголовок делаем чуть приглушенным */
+    font-size: 1.2rem;
+}
+
+/* Стили для секций (Обо мне, Технологии) */
+section {
+    max-width: 800px;          /* Ограничиваем ширину контента, чтобы он не растягивался на весь монитор */
+    margin: 40px auto;         /* Центрируем блок по горизонтали */
+    padding: 20px;
+    background-color: #161b22; /* Чуть более светлый оттенок для блоков */
+    border-radius: 8px;        /* Закругляем углы */
+    border: 1px solid #30363d;
+}
+
+h2 {
+    color: #58a6ff;            /* Выделим заголовки секций красивым синим цветом */
+    margin-top: 0;
+}
+
+/* Стили для списков */
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+/* Отступы между группами технологий */
+.tech-group {
+    margin-bottom: 25px;
+}
+
+.tech-group h3 {
+    font-size: 1rem;
+    color: #8b949e;
+    margin-bottom: 10px;
+}
+
+/* Включаем Flexbox для контейнера с карточками */
+.flex-container {
+    display: flex;       /* Выстраиваем элементы в ряд */
+    flex-wrap: wrap;     /* Если карточки не влезают в экран, они аккуратно перенесутся на новую строку */
+    gap: 12px;           /* Задаем фиксированный отступ между карточками */
+}
+
+/* Стили для самой карточки-тега */
+.tech-badge {
+    background-color: #21262d;  /* Темный фон карточки */
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 6px;         /* Скругление углов */
+    border: 1px solid #30363d;  /* Тонкая рамка */
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;  /* Плавность при наведении */
+    cursor: pointer;
+}
+
+/* Эффект при наведении мыши (Hover) */
+.tech-badge:hover {
+    background-color: #30363d;
+    border-color: #58a6ff;      /* Рамка становится синей */
+    transform: translateY(-2px); /* Карточка слегка приподнимается вверх */
+}
+
+/* При желании можно точечно выделить важные технологии своим цветом */
+.tech-badge.spec-docker:hover {
+    border-color: #2496ed; /* Синий цвет Docker */
+}
+
+.tech-badge.spec-db:hover {
+    border-color: #336791; /* Цвет PostgreSQL */
+}
+
+/* --- Секция Проектов --- */
+.projects-grid {
+    display: flex;
+    flex-direction: column; /* По умолчанию на мобильных карточки будут друг под другом */
+    gap: 20px;
+}
+
+/* Когда ширина экрана больше 600px, включаем двухколоночный режим */
+@media (min-width: 600px) {
+    .projects-grid {
+        flex-direction: row; /* Выстраиваем карточки в ряд */
+    }
+    
+    .project-card {
+        flex: 1; /* Заставляем карточки делить пространство поровну (50% на 50%) */
+    }
+}
+
+.project-card {
+    background-color: #1f242c;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover {
+    transform: scale(1.01); /* Карточка слегка увеличивается при наведении */
+    border-color: #8b949e;
+}
+
+.project-content {
+    padding: 20px;
+}
+
+.project-content h3 {
+    margin-top: 0;
+    color: #ffffff;
+}
+
+.project-content p {
+    font-size: 0.95rem;
+    color: #8b949e;
+    margin-bottom: 15px;
+}
+
+/* Маленькие теги технологий внутри карточки проекта */
+.project-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.project-tags span {
+    font-size: 0.8rem;
+    background-color: #282e38;
+    color: #58a6ff;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.project-link {
+    color: #58a6ff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+/* --- Стили для Футера и Кнопок связи --- */
+footer {
+    text-align: center;
+    padding: 40px 0;
+    margin-top: 40px;
+    border-top: 1px solid #21262d;
+}
+
+.footer-content p {
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Универсальный стиль для интерактивных кнопок */
+.btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* Цвета для кнопок */
+.btn.tg {
+    background-color: #229ED9;
+    color: #ffffff;
+}
+
+.btn.email {
+    background-color: #238636; /* Красивый зеленый, как кнопка на GitHub */
+    color: #ffffff;
+}
+
+.credits {
+    font-size: 0.8rem;
+    color: #8b949e !important;
+}
+
+/* Кнопка GitHub в шапке */
+.github-link {
+    display: inline-block;
+    margin-top: 15px;
+    background-color: #21262d;
+    color: #c9d1d9;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.github-link:hover {
+    background-color: #30363d;
+    border-color: #8b949e;
+    color: #ffffff;
+}
+
+/* ==========================================
+   АДАПТИВНАЯ ВЕРСТКА (MEDIA QUERIES)
+   ========================================== */
+
+/* Блок стилей для мобильных экранов и планшетов (до 600px) */
+@media (max-width: 600px) {
+    body {
+        padding: 12px; /* Меньше отступы по краям экрана смартфона */
+    }
+
+    header {
+        padding: 25px 0;
+    }
+
+    h1 {
+        font-size: 1.8rem; /* Уменьшаем главный заголовок, чтобы он влезал в экран телефона */
+    }
+
+    section {
+        margin: 20px auto; /* Меньше отступы между секциями */
+        padding: 15px;     /* Меньше внутренние отступы в карточках «Обо мне» и «Технологии» */
+    }
+
+    .social-links {
+        flex-direction: column; /* Кнопки Telegram и Email на телефонах встанут друг под друга */
+        gap: 10px;
+    }
+
+    .btn {
+        display: block; /* Растягиваем кнопки во всю ширину для удобного тапа пальцем */
+        text-align: center;
+    }
+}
+
+/* Блок стилей для больших экранов (от 601px и выше) */
+@media (min-width: 601px) {
+    .projects-grid {
+        flex-direction: row; /* Выстраиваем карточки в ряд */
+    }
+    
+    .project-card {
+        flex: 1; /* Карточки делят пространство 50% на 50% */
+    }
+}
+
+/* Стили для самой кнопки переключения */
+.theme-btn {
+    background: none;
+    border: 1px solid #30363d;
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.2s;
+}
+
+.theme-btn:hover {
+    background-color: #21262d;
+}
+
+/* --- МАГИЯ СВЕТЛОЙ ТЕМЫ --- */
+/* Если у body есть класс light-theme, применяются эти правила: */
+.app-container.light-theme {
+    background-color: #ffffff;
+    color: #24292f;
+    min-height: 100vh; /* Чтобы светлый фон растягивался на весь экран */
+    margin: -20px;     /* Компенсируем отступы body */
+    padding: 20px;
+}
+
+.app-container.light-theme section,
+.app-container.light-theme .project-card,
+.app-container.light-theme .tech-badge {
+    background-color: #f6f8fa;
+    border-color: #d0d7de;
+    color: #24292f;
+}
+
+.app-container.light-theme h1,
+.app-container.light-theme .project-content h3,
+.app-container.light-theme .footer-content p {
+    color: #24292f;
+}
+
+.app-container.light-theme .theme-btn {
+    border-color: #d0d7de;
+    color: #24292f;
+}
+
+/* Контейнер для кнопок фильтрации */
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+/* Базовый стиль кнопок */
+.filter-btn {
+    background-color: #21262d;
+    color: #c9d1d9;
+    border: 1px solid #30363d;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    background-color: #30363d;
+    border-color: #8b949e;
+}
+
+/* Стиль для активной кнопки */
+.filter-btn.active {
+    background-color: #1f6feb; /* Яркий синий цвет */
+    border-color: #58a6ff;
+    color: #ffffff;
+}
+
+/* Корректировка для светлой темы */
+body.light-theme .filter-btn {
+    background-color: #f6f8fa;
+    border-color: #d0d7de;
+    color: #24292f;
+}
+body.light-theme .filter-btn:hover {
+    background-color: #d0d7de;
+}
+body.light-theme .filter-btn.active {
+    background-color: #1f6feb;
+    color: #ffffff;
+}
