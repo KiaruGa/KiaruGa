@@ -1,70 +1,77 @@
-# 🚀 Portfolio Fullstack Application
+# Привет! Я KiaruGa 👋
 
-Современное fullstack-приложение для демонстрации портфолио проектов. Проект построен на микросервисной архитектуре и объединяет интерфейс на React, REST API на Go и базу данных PostgreSQL.
+**Fullstack-разработка · React / TypeScript · Go · прикладной AI**
 
-<p align="center">
-  <img alt="Go" src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white">
-  <img alt="React" src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black">
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white">
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white">
-  <img alt="Nginx" src="https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white">
-</p>
-
-## ✨ Возможности
-
-- Просмотр проектов портфолио и их технологических тегов.
-- Поиск проектов по названию и фильтрация по технологиям.
-- Переключение светлой и тёмной темы.
-- REST API для получения и добавления проектов.
-- Хранение проектов в PostgreSQL.
-- Контейнеризация сервисов с помощью Docker Compose.
+Развиваюсь в веб-разработке и создаю проекты, в которых объединяю пользовательские интерфейсы, серверную логику, базы данных и локальные AI-модели. Мне интересно превращать идеи в приложения, которыми можно пользоваться на практике.
 
 ## 🛠 Технологический стек
 
-| Часть | Технологии |
-| --- | --- |
-| Frontend | React, JavaScript, HTML, CSS, Vite |
-| Backend | Go, `net/http`, JSON, `pgx/v5` |
-| Database | PostgreSQL |
-| Web server | Nginx |
-| Infrastructure | Docker, Docker Compose |
+| Направление | Технологии |
+| :--- | :--- |
+| Frontend | React, TypeScript, JavaScript, Vite, Tailwind CSS, Ant Design |
+| Backend | Go, REST API, net/http, pgx |
+| Базы данных | PostgreSQL, SQL |
+| Desktop и AI | Python, PyQt6, faster-whisper, OPUS-MT, CTranslate2 |
+| Инфраструктура | Docker, Docker Compose, Nginx, Git |
 
-## 🏗 Архитектура
+## 🚀 Избранные проекты
 
-Приложение состоит из трёх сервисов, описанных в `docker-compose.yml`:
+### 01 · [Portfolio Fullstack](https://github.com/KiaruGa/KiaruGa)
 
-1. **Frontend** — React-приложение, собранное Vite и обслуживаемое Nginx.
-2. **Backend** — Go REST API на порту `8080`; endpoint проектов: `/api/projects`.
-3. **Database** — PostgreSQL для хранения данных проектов; данные сохраняются в Docker volume `pgdata`.
+Веб-приложение для представления и управления портфолио проектов.
 
-Сервисы взаимодействуют внутри Docker-сети `portfolio_network`. Интерфейс получает список проектов через API, а backend хранит и возвращает данные PostgreSQL.
+- Поиск и фильтрация проектов по технологиям.
+- Светлая и тёмная темы интерфейса.
+- REST API для получения и добавления проектов.
+- Хранение данных в PostgreSQL и контейнеризация приложения.
 
-## 📁 Структура репозитория
+**Стек:** React · Go · PostgreSQL · Docker Compose · Nginx
 
-```text
-.
-├── business-card/       # React frontend и конфигурация Nginx
-├── my-go-backend/       # Go REST API
-├── docker-compose.yml   # Сервисы и сеть Docker Compose
-└── README.md
-```
+<details>
+<summary>Архитектура и API</summary>
 
-## 🔌 API
+| Компонент | Назначение |
+| :--- | :--- |
+| `business-card/` | Клиентская часть на React и Nginx |
+| `my-go-backend/` | REST API на Go |
+| `docker-compose.yml` | Конфигурация сервисов приложения |
 
-Базовый endpoint: `/api/projects`.
+API: `GET /api/projects` и `POST /api/projects`.
 
-- `GET /api/projects` — получить список проектов.
-- `POST /api/projects` — добавить проект. Тело запроса в JSON:
+</details>
 
-```json
-{
-  "title": "Project title",
-  "description": "Project description",
-  "tags": ["Go", "PostgreSQL"],
-  "link": "https://example.com"
-}
-```
+### 02 · [AniBro / Anime-Hosting](https://github.com/KiaruGa/Anime-Hosting)
 
-## 👤 Автор
+Адаптивное веб-приложение для поиска и просмотра информации об аниме с интеграцией внешнего API.
 
-[KiaruGa](https://github.com/KiaruGa)
+- Каталог с поиском, пагинацией и карточками релизов.
+- Страницы аниме, расписание выхода серий и обновления.
+- Маршрутизация, управление состоянием и видеоплеер.
+
+**Стек:** React · TypeScript · Vite · Tailwind CSS · Zustand · Axios
+
+### 03 · [Local Live Subtitles](https://github.com/KiaruGa/local-live-subtitles)
+
+Приложение для Windows, которое распознаёт системный звук и переводит английскую речь на русский в реальном времени.
+
+- Локальное распознавание и перевод без платных API.
+- Захват системного звука и отображение субтитров поверх окон.
+- Управление через системный трей.
+- Установщик для Windows x64 с локальными моделями.
+
+**Стек:** Python · PyQt6 · Whisper · OPUS-MT · CTranslate2
+
+[Скачать релиз v1.0.0](https://github.com/KiaruGa/local-live-subtitles/releases)
+
+## 📚 Что развиваю
+
+- Fullstack-разработку на React и Go.
+- Проектирование REST API и работу с PostgreSQL.
+- Контейнеризацию и развёртывание приложений.
+- Интеграцию нейросетей в прикладные продукты.
+
+## 🤝 Сотрудничество
+
+Открыт к обсуждению проектов, технических идей и обратной связи.
+
+Если хотите предложить улучшение, создайте Issue в соответствующем репозитории.
